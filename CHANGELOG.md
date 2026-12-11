@@ -1,3 +1,9 @@
+## [1.1.1](https://github.com/t1224-dev/twitcasting-patches/compare/v1.1.0...v1.1.1) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* **twitcasting:** match constructor access flags in fingerprints ([3152d89](https://github.com/t1224-dev/twitcasting-patches/commit/3152d89f251ed19dba27cab308f9ef591456a201))
+
 ## [1.1.0](https://github.com/t1224-dev/twitcasting-patches/compare/v1.0.0...v1.1.0) (2026-12-11)
 
 ### ✨ New Features
