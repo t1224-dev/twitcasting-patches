@@ -131,10 +131,19 @@ public final class Danmaku {
         }
     }
 
-    /** A recording's comment was loaded. Also fires for a live stream's past comments,
-     * which are simply never flowed because no recording overlay is up. */
-    public static void onArchiveComment(long id, String text, long createSec,
-                                        Boolean isSystemComment) {
+    /**
+     * A recording's comment was loaded. Also fires for a live stream's past comments,
+     * which are simply never flowed because no recording overlay is up.
+     *
+     * <p>The signature mirrors the hooked constructor's parameters in full (app types as
+     * Object) so the patch can pass them with one range invoke: the system-comment flag
+     * sits in a register too high for a plain invoke's register list.
+     */
+    public static void onArchiveComment(long id, String toUserId, String userId, String text,
+                                        long createSec, String specialImageUrl, Object user,
+                                        Integer premierGrade, String premierGradeImageUrl,
+                                        Boolean withTweet, String hashTag, Boolean isAnonymous,
+                                        Boolean isSystemComment, Object translatedMessages) {
         try {
             if (text == null || text.isEmpty() || Boolean.TRUE.equals(isSystemComment)) return;
             synchronized (ARCHIVE) {

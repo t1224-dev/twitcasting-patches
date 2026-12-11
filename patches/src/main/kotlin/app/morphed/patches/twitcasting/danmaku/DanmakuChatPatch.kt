@@ -53,7 +53,7 @@ val danmakuChatPatch = bytecodePatch(
         CommentResponseFingerprint.method.addInstructions(
             0,
             """
-                invoke-static {p1, p2, p5, p6, p7, p15}, $EXTENSION_CLASS->onArchiveComment(JLjava/lang/String;JLjava/lang/Boolean;)V
+                invoke-static/range {p1 .. p16}, $EXTENSION_CLASS->onArchiveComment(JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/Object;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Object;)V
             """
         )
         ArchiveMovieFingerprint.method.addInstructions(
