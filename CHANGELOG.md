@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/t1224-dev/twitcasting-patches/compare/v1.0.0...v1.1.0) (2026-12-11)
+
+### ✨ New Features
+
+* **twitcasting:** danmaku in recordings and on/off chip ([4048921](https://github.com/t1224-dev/twitcasting-patches/commit/40489219af0b83822b4df44e30cc568036544bcd))
+
 ## 1.0.0 (2026-12-11)
 
 ### ✨ New Features
