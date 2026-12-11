@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-11T05:57:18",
-  "description": "## [1.1.0](https://github.com/t1224-dev/twitcasting-patches/compare/v1.0.0...v1.1.0) (2026-12-11)\n\n### ✨ New Features\n\n* **twitcasting:** danmaku in recordings and on/off chip ([4048921](https://github.com/t1224-dev/twitcasting-patches/commit/40489219af0b83822b4df44e30cc568036544bcd))",
-  "download_url": "https://github.com/t1224-dev/twitcasting-patches/releases/download/v1.1.0/patches-1.1.0.mpp",
+  "created_at": "2026-12-11T06:03:44",
+  "description": "## [1.1.1](https://github.com/t1224-dev/twitcasting-patches/compare/v1.1.0...v1.1.1) (2026-12-11)\n\n### 🐛 Bug Fixes\n\n* **twitcasting:** match constructor access flags in fingerprints ([3152d89](https://github.com/t1224-dev/twitcasting-patches/commit/3152d89f251ed19dba27cab308f9ef591456a201))",
+  "download_url": "https://github.com/t1224-dev/twitcasting-patches/releases/download/v1.1.1/patches-1.1.1.mpp",
   "signature_download_url": "",
-  "version": "1.1.0"
+  "version": "1.1.1"
 }
