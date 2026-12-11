@@ -14,7 +14,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 object CommentMessageFingerprint : Fingerprint(
     definingClass = "Lcom/sidefeed/api/pubsub/websocket/message/text/input/CommentMessage;",
     name = "<init>",
-    accessFlags = listOf(AccessFlags.PUBLIC),
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
     returnType = "V",
     parameters = listOf(
         "J", // id
@@ -39,7 +39,7 @@ object CommentMessageFingerprint : Fingerprint(
 object CommentResponseFingerprint : Fingerprint(
     definingClass = "Lcom/sidefeed/api/v2/comment/response/CommentResponse;",
     name = "<init>",
-    accessFlags = listOf(AccessFlags.PUBLIC),
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
     returnType = "V",
     parameters = listOf(
         "J", // commentId
@@ -66,7 +66,7 @@ object CommentResponseFingerprint : Fingerprint(
 object ArchiveMovieFingerprint : Fingerprint(
     definingClass = "Lst/moi/twitcasting/core/domain/archive/ArchiveRestriction\$NoRestriction;",
     name = "<init>",
-    accessFlags = listOf(AccessFlags.PUBLIC),
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
     returnType = "V",
     parameters = listOf(
         "Lst/moi/twitcasting/core/domain/archive/Movie;",
