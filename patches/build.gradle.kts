@@ -10,15 +10,15 @@ plugins {
     alias(libs.plugins.animalsniffer)
 }
 
-group = "app.template"
+group = "app.morphed"
 
 patches {
     // TODO: Update this section with your project details.
     about {
-        name = "UserXYZ Patches"
-        description = "Patches for apps I like"
-        source = "git@github.com:UserXYZ/morphe-patches.git"
-        author = "Awesome dev"
+        name = "TwitCasting danmaku patches"
+        description = "Danmaku (flowing) live comments for TwitCasting"
+        source = "git@github.com:t1224-dev/twitcasting-patches.git"
+        author = "t1224-dev"
         contact = "na"
         website = "na"
         license = "GPLv3"
