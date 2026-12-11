@@ -31,6 +31,66 @@ object CommentMessageFingerprint : Fingerprint(
 )
 
 /**
+ * A comment loaded over REST, with its posting time. Recordings load their comments this
+ * way; a live stream's past comments do too, but those are never flowed (no recording
+ * overlay is up then). The message is the fourth argument, the posting time (epoch
+ * seconds) the fifth.
+ */
+object CommentResponseFingerprint : Fingerprint(
+    definingClass = "Lcom/sidefeed/api/v2/comment/response/CommentResponse;",
+    name = "<init>",
+    accessFlags = listOf(AccessFlags.PUBLIC),
+    returnType = "V",
+    parameters = listOf(
+        "J", // commentId
+        "Ljava/lang/String;", // toUserId
+        "Ljava/lang/String;", // userId
+        "Ljava/lang/String;", // message
+        "J", // create
+        "Ljava/lang/String;", // specialImageUrl
+        "Lcom/sidefeed/api/v2/response/UserResponse;", // user
+        "Ljava/lang/Integer;", // premierGrade
+        "Ljava/lang/String;", // premierGradeImageUrl
+        "Ljava/lang/Boolean;", // withTweet
+        "Ljava/lang/String;", // hashTag
+        "Ljava/lang/Boolean;", // isAnonymous
+        "Ljava/lang/Boolean;", // isSystemComment
+        "Lcom/sidefeed/api/v2/comment/response/TranslatedMessages;"
+    )
+)
+
+/**
+ * Opening a recording: the first argument is the movie, whose summary carries when the
+ * broadcast started, which is what recording comments are timed against.
+ */
+object ArchiveMovieFingerprint : Fingerprint(
+    definingClass = "Lst/moi/twitcasting/core/domain/archive/ArchiveRestriction\$NoRestriction;",
+    name = "<init>",
+    accessFlags = listOf(AccessFlags.PUBLIC),
+    returnType = "V",
+    parameters = listOf(
+        "Lst/moi/twitcasting/core/domain/archive/Movie;",
+        "Ljava/util/List;", // relatedMovies
+        "Ljava/util/List;", // relatedClips
+        "I", // relatedClipsCount
+        "Ljava/lang/String;" // secretWord
+    )
+)
+
+/**
+ * The recording screen. Its layout has a FrameLayout named video holding the video
+ * fragment, and the controller's seek bar reports the position in seconds.
+ */
+object ArchiveWatchActivityFingerprint : Fingerprint(
+    definingClass = "Lst/moi/twitcasting/core/presentation/archive/watch/ArchiveWatchActivity;",
+    name = "onCreate",
+    returnType = "V",
+    parameters = listOf(
+        "Landroid/os/Bundle;"
+    )
+)
+
+/**
  * The live viewing screen. Its layout has a FrameLayout named videoContainer holding the
  * video fragment, which is where the danmaku overlay is put.
  */

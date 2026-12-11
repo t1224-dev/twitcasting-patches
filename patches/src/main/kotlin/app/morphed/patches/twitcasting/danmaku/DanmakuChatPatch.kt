@@ -8,20 +8,29 @@ import app.morphed.patches.twitcasting.shared.Constants.COMPATIBILITY_TWITCASTIN
 private const val EXTENSION_CLASS = "Lapp/morphed/extension/twitcasting/danmaku/Danmaku;"
 
 /**
- * Live comments flowing over the video, niconico style.
+ * Comments flowing over the video, niconico style, live and in recordings.
  *
- * Two hooks: every comment the app receives over its pubsub WebSocket is handed to the
- * extension as it is constructed (id in p1/p2, text in p3, the system-comment flag in p11),
- * and the live viewing screen's root view is handed over so the extension can put its
- * overlay into the video container. No extra connection or login is involved, so comments
- * match what the app itself shows, including on password- and member-only streams.
+ * Live: every comment the app receives over its pubsub WebSocket is handed to the
+ * extension as it is constructed (id in p1/p2, text in p3, the system-comment flag in
+ * p11), and the live viewing screen's root view is handed over so the extension can put
+ * its overlay into the video container. No extra connection or login is involved, so
+ * comments match what the app itself shows, including on password- and member-only
+ * streams.
+ *
+ * Recordings: the movie being opened (p1) tells the extension when the broadcast
+ * started, the comments the app loads (id in p1/p2, text in p5, posting time in p6/p7,
+ * system flag in p15) are collected, and the recording screen gets the same overlay,
+ * flowing each comment when playback reaches it.
+ *
+ * A chip in the video's top corner switches danmaku on and off.
  */
 @Suppress("unused")
 val danmakuChatPatch = bytecodePatch(
     name = "Danmaku chat",
-    description = "Shows live comments flowing across the video, like niconico. " +
-        "The comments are the ones the app itself receives, so it works on " +
-        "password- and member-only streams too. Live streams only; recordings are unchanged.",
+    description = "Shows comments flowing across the video, like niconico, in live " +
+        "streams and recordings. The comments are the ones the app itself receives, " +
+        "so it works on password- and member-only streams too. " +
+        "Tap the chip in the video's top corner to switch it on and off.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_TWITCASTING)
@@ -39,6 +48,24 @@ val danmakuChatPatch = bytecodePatch(
             0,
             """
                 invoke-static {p1}, $EXTENSION_CLASS->attach(Landroid/view/View;)V
+            """
+        )
+        CommentResponseFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static {p1, p2, p5, p6, p7, p15}, $EXTENSION_CLASS->onArchiveComment(JLjava/lang/String;JLjava/lang/Boolean;)V
+            """
+        )
+        ArchiveMovieFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static {p1}, $EXTENSION_CLASS->onArchiveMovie(Ljava/lang/Object;)V
+            """
+        )
+        ArchiveWatchActivityFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static {p0}, $EXTENSION_CLASS->attachArchive(Landroid/app/Activity;)V
             """
         )
     }
