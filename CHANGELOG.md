@@ -1,3 +1,9 @@
+## [1.1.2](https://github.com/t1224-dev/twitcasting-patches/compare/v1.1.1...v1.1.2) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* **twitcasting:** pass recording comments with a range invoke ([7c0a005](https://github.com/t1224-dev/twitcasting-patches/commit/7c0a0058a0af6dc58a9d6eb4944e7e4e95ac7e44))
+
 ## [1.1.1](https://github.com/t1224-dev/twitcasting-patches/compare/v1.1.0...v1.1.1) (2026-12-11)
 
 ### 🐛 Bug Fixes
